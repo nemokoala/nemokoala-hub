@@ -284,7 +284,7 @@ export const projects: Project[] = [
       },
     ],
     repoUrl: "https://github.com/nemokoala/imagen",
-    liveUrl: "https://image-gen.store",
+    liveUrl: "https://imagen.nemokoala.com",
     stack: [
       "Next.js 16",
       "React 19",
