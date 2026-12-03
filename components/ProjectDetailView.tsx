@@ -3,13 +3,14 @@ import { PingLink } from "@/components/PingLink";
 import { ProjectCover } from "@/components/ProjectCover";
 import { ProjectScreenshot } from "@/components/ProjectScreenshot";
 import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
+import { projectDiagrams } from "@/components/diagrams";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
   buttonClass,
 } from "@/components/ui";
-import type { Project } from "@/data/projects";
+import type { Project, ProjectDiagram } from "@/data/projects";
 import {
   projectBody,
   projectCategoryLabel,
@@ -63,6 +64,28 @@ function BulletList({
   );
 }
 
+/**
+ * 코드로 그린 다이어그램. 글자가 작아지지 않게 좁은 화면에서는 줄이지 않고 가로로 스크롤한다.
+ */
+function DiagramFigure({ diagram }: { diagram: ProjectDiagram }) {
+  const Diagram = projectDiagrams[diagram.id];
+  return (
+    <figure className="mt-8 first:mt-0">
+      <div className="overflow-x-auto rounded-xl border border-line bg-bg">
+        <div className="min-w-[720px]">
+          <Diagram />
+        </div>
+      </div>
+      <figcaption className="mt-3 text-sm leading-6 text-subtle">
+        <span className="font-medium text-muted">{diagram.title}</span>
+        {" — "}
+        {diagram.caption}
+        <span className="lg:hidden"> 좌우로 밀어서 볼 수 있습니다.</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function ProjectDetailView({ project }: Props) {
   const { lead, bullets } = projectBody(project);
   const cover = projectCoverImage(project);
@@ -73,6 +96,7 @@ export function ProjectDetailView({ project }: Props) {
     Boolean(project.architectureIntro) ||
     (project.architecture?.length ?? 0) > 0 ||
     (project.architectureGroups?.length ?? 0) > 0 ||
+    (project.architectureDiagrams?.length ?? 0) > 0 ||
     Boolean(project.architectureImage);
 
   return (
@@ -169,6 +193,10 @@ export function ProjectDetailView({ project }: Props) {
                 </p>
               ) : null}
 
+              {project.architectureDiagrams?.map((diagram) => (
+                <DiagramFigure key={diagram.id} diagram={diagram} />
+              ))}
+
               {project.architectureImage ? (
                 <figure className="mt-8 first:mt-0">
                   <div className="overflow-hidden rounded-xl border border-line">
@@ -203,6 +231,9 @@ export function ProjectDetailView({ project }: Props) {
                         items={group.items}
                         className="mt-3 text-[15px] text-muted"
                       />
+                      {group.diagrams?.map((diagram) => (
+                        <DiagramFigure key={diagram.id} diagram={diagram} />
+                      ))}
                     </div>
                   ))}
                 </div>

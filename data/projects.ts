@@ -15,10 +15,23 @@ export type ProjectChallenge = {
   solution: string;
 };
 
+/** 코드로 그린 다이어그램 id. components/diagrams/index.tsx 에 같은 id 로 등록한다 */
+export type ProjectDiagramId = "imagen-infra" | "imagen-job-flow" | "imagen-erd";
+
+export type ProjectDiagram = {
+  id: ProjectDiagramId;
+  /** 그림 아래 캡션의 굵은 제목 */
+  title: string;
+  /** 그림이 보여 주는 내용을 한두 문장으로 */
+  caption: string;
+};
+
 export type ProjectArchitectureGroup = {
   /** 그룹 제목 (예: Network & Security) */
   title: string;
   items: string[];
+  /** 불릿 아래에 놓는 다이어그램 */
+  diagrams?: ProjectDiagram[];
 };
 
 export type ProjectRoadmapItem = {
@@ -57,6 +70,8 @@ export type Project = {
   architectureGroups?: ProjectArchitectureGroup[];
   /** 개발자 모드 전용: 아키텍처 다이어그램 이미지 (옵션, 도입 설명 하단에 표시) */
   architectureImage?: ProjectImage;
+  /** 개발자 모드 전용: 코드로 그린 다이어그램 (도입 설명 하단, 이미지보다 먼저 표시) */
+  architectureDiagrams?: ProjectDiagram[];
   /** 개발자 모드 전용: 문제점 및 해결 방법 (없으면 섹션 숨김) */
   challenges?: ProjectChallenge[];
   /** 개발자 모드 전용: 아직 개발하지 않았지만 계획 중인 항목 (없으면 섹션 숨김) */
@@ -214,25 +229,43 @@ export const projects: Project[] = [
       "Next.js와 여러 이미지 모델을 사용한 AI 이미지 생성 웹 애플리케이션입니다. API·로컬 모델로 이미지를 만들고 공유하며, 좋아요·댓글·프로필까지 지원합니다.",
     developerHighlights: [
       "DALL·E 3, Google Imagen, Nano Banana 등 API 모델",
-      "Stable Diffusion XL, Z Image Turbo 등 로컬 모델",
+      "Stable Diffusion XL, Z-Image Turbo, Qwen Image 2.1 등 로컬 모델",
       "생성 이미지 공유, 좋아요·댓글",
       "프로필 조회·수정",
     ],
     architectureIntro:
       "클라우드 비용 절감과 고성능 AI 모델 서빙을 위해 Home Lab(온프레미스) 환경을 직접 구축했습니다. RTX 5090 데스크톱을 AI 추론 워크스테이션으로, 미니 PC(WSL2)를 웹 서버로 분리해 운영합니다.",
-    architectureImage: {
-      src: "/projects/imagen/architecture.png",
-      alt: "ImageGen 인프라 아키텍처 (Home Lab)",
-    },
+    architectureDiagrams: [
+      {
+        id: "imagen-infra",
+        title: "인프라 구성 (Home Lab)",
+        caption:
+          "요청은 Cloudflare 프록시를 거쳐 공유기의 80·443 포트로만 들어오고, 배포는 Runner가 GitHub에서 Job을 가져가는 방식이라 인바운드 SSH가 없습니다. AI 워크스테이션은 필요할 때만 켜고, 꺼져 있는 동안 로컬 모델 요청은 대기열에서 기다립니다.",
+      },
+    ],
     architectureGroups: [
       {
         title: "Application",
         items: [
-          "Next.js App Router 기반 SSR로 피드·갤러리·상세 페이지 렌더링",
+          "Next.js App Router에서 상세 페이지와 탐색 상단 쇼케이스는 서버 컴포넌트로 렌더링(메타데이터·JSON-LD 포함)하고, 갤러리 무한 스크롤은 TanStack Query로 클라이언트에서 불러옴",
           "Prisma ORM으로 MySQL 연동, 사용자·이미지·좋아요·댓글·알림 스키마 관리",
-          "공통 요청/응답 타입과 '크레딧 → 파일 저장 → DB' 파이프라인을 공유하고, 모델 호출은 모델별로 분기",
-          "로컬 생성 시 Ollama로 한글 프롬프트를 영어로 번역, Z-Image는 ComfyUI 워크플로우를 런타임에 동적 구성",
+          "모든 생성·편집을 생성 요청(ImageJob) 행으로 접수해 크레딧 선차감·완료 저장·실패 환불을 공통 처리. 실행은 로컬 모델은 대기열 워커가, 클라우드 모델은 접수한 프로세스가 바로 맡고, 모델 호출은 로컬·클라우드 러너로 분기",
+          "Z-Image·SDXL 생성 시 LLM(기본 Ollama)으로 한글 프롬프트를 영어 프롬프트로 변환해 Z-Image는 ComfyUI 워크플로 JSON에 주입하고 SDXL은 A1111 API로 보냄. Qwen 편집은 참고 이미지 수·마스크 여부에 따라 ComfyUI 워크플로 노드를 런타임에 구성",
           "서버 상태는 TanStack Query, 전역 UI 상태는 Zustand로 관리",
+        ],
+        diagrams: [
+          {
+            id: "imagen-job-flow",
+            title: "생성 요청(ImageJob) 흐름",
+            caption:
+              "로컬·클라우드 모델 모두 같은 생성 요청 행으로 접수하고 같은 complete·failRunning으로 끝납니다. 로컬 모델만 대기열(PENDING)을 거치고, 클라우드 모델은 GPU를 쓰지 않으므로 접수 즉시 RUNNING으로 실행합니다.",
+          },
+          {
+            id: "imagen-erd",
+            title: "DB 관계도",
+            caption:
+              "prisma/schema.prisma 기준입니다. 컬럼은 키(PK·FK·UQ)와 주요 컬럼만 표시했습니다.",
+          },
         ],
       },
       {
@@ -248,13 +281,14 @@ export const projects: Project[] = [
           "WSL2 미러링 모드로 윈도우 호스트–WSL 간 네트워크 장벽을 제거, 복잡한 포트포워딩 없이 localhost 통신 환경 최적화",
           "Nginx 리버스 프록시로 SSL(HTTPS) 적용 및 내부 포트(3000·3306 등) 외부 노출 차단",
           "공유기에서 80·443 포트만 개방해 외부 공격 표면 최소화",
+          "도메인을 Cloudflare 프록시로 연결해 DNS에는 집 IP 대신 Cloudflare 주소가 보이고, 썸네일 같은 정적 파일은 Cloudflare 엣지 캐시에서 응답",
         ],
       },
       {
         title: "CI/CD Pipeline",
         items: [
           "GitHub Actions Self-hosted Runner가 Job을 폴링(pull)하는 방식이라, 외부에서 로컬 서버로의 직접 SSH 접속 없이 배포 보안 강화",
-          "Push → Build → PM2 Reload 과정을 자동화해 무중단 배포 구현",
+          "Push → Lint → DB 마이그레이션 → Build → 타임스탬프 디렉터리로 복사 → 심볼릭 링크 교체 → PM2 restart를 자동화. 링크를 바꾸기 전까지는 이전 빌드가 계속 서비스",
         ],
       },
     ],
@@ -263,25 +297,31 @@ export const projects: Project[] = [
         problem:
           "모델마다 응답 형식(URL·base64·inlineData·ComfyUI 폴링)과 지연이 제각각이라 후처리가 복잡",
         solution:
-          "응답을 공통 GenerateImageResponse로 정규화하고 '크레딧 → 파일 저장 → DB' 파이프라인을 공통화, 모델 호출만 모델별로 분기",
+          "모델별 러너가 응답을 공통 ImageRunResult(이미지 버퍼)로 정규화해 넘기고, 접수(크레딧 선차감) → 완료(파일·이미지 행 저장) → 실패 시 환불을 생성 요청(ImageJob) 하나로 공통화. 모델 호출만 로컬·클라우드 러너로 분기",
       },
       {
         problem:
-          "로컬 GPU 서버(ComfyUI·SDXL)에 동시 요청이 몰리면 VRAM 부족·처리 속도 저하 등 병목 발생",
+          "로컬 GPU 서버(ComfyUI·SDXL)에 동시 요청이 몰리면 VRAM 부족·처리 속도 저하 등 병목이 생기고, AI 데스크톱이 꺼져 있으면 요청을 받을 수 없음",
         solution:
-          "인메모리 작업 큐로 로컬 모델 요청을 순차 처리(기본 동시성 1)하고 대기 순번을 실시간 안내, 대기열이 가득 차면 429로 백프레셔. GPU가 실질 병목이라 수평 확장의 이득이 없다고 판단해 단일 인스턴스를 전제로 의도적으로 단순화했고, 멀티 GPU·다중 인스턴스가 필요해지면 Redis 등 분산 큐로 전환할 수 있는 한계를 명시적으로 인지하고 내린 결정",
+          "생성 요청을 DB(ImageJob) 대기열로 접수하고 워커 하나가 id 순서로 한 건씩 처리. AI 서버가 꺼져 있어도 접수해 두었다가 켜지면 처리하고(최대 72시간), 대기 순번을 2초 폴링으로 갱신해 안내하며 사용자당 5건·전체 100건을 넘으면 429로 백프레셔. 배포로 프로세스가 재시작돼도 ComfyUI prompt_id로 결과를 이어 받음. GPU가 실질 병목이라 수평 확장의 이득이 없다고 판단해 단일 프로세스(PM2 fork 1개)를 전제로 의도적으로 단순화했고, 다중 인스턴스가 필요해지면 워커를 한 프로세스에서만 켜거나 분산 큐로 전환해야 한다는 한계를 인지하고 내린 결정",
       },
       {
         problem:
           "DALL·E·Imagen·Nano Banana 등 유료 API 모델은 무분별하게 호출되면 그대로 비용으로 이어짐",
         solution:
-          "서버 전역 요청 카운터로 유료 API 모델 호출 횟수를 제한(로컬 모델은 제외). 정식 계정 인증을 붙이기 전, 런칭 초기의 비용 보호용 임시 가드로 도입",
+          "클라우드 모델 전체 하루 생성 한도(기본 5회, KST 자정 초기화)를 DB 설정으로 두고 관리자 화면에서 바로 조정. 오늘 접수한 작업 중 성공·진행 중인 건을 세고, 접수 트랜잭션에서 설정 행을 SELECT … FOR UPDATE로 잠가 동시 요청도 한도를 넘지 않게 함(잠금 없이 시험하면 한도 1에 동시 5건 중 4건 접수). 처음에는 프로세스 메모리 카운터였으나 배포마다 0으로 돌아가 생성 요청 기록을 세는 방식으로 전환",
       },
       {
         problem:
-          "프롬프트 번역·카테고리 추천에 쓰는 로컬 LLM(Ollama Gemma 3 4B)은 AI 데스크톱이 켜져 있을 때만 동작하는데, 데스크톱을 24시간 켜두지 않아 꺼진 동안에는 기능이 멈춤",
+          "프롬프트 번역·편집 지시문 변환에 쓰는 로컬 LLM(Ollama Gemma 3 4B)은 AI 데스크톱이 켜져 있을 때만 동작하는데, 데스크톱을 24시간 켜두지 않아 꺼진 동안에는 기능이 멈춤",
         solution:
-          "LLM 호출을 provider 계층(llmService)으로 추상화하고, 어드민 페이지에서 Ollama ↔ Gemini 2.5 Flash Lite provider·모델·기능별(번역/분류) on·off를 런타임에 전환하도록 구성. 데스크톱을 끄는 동안에는 코드 수정·재배포 없이 어드민에서 Gemini로 전환해 운영",
+          "LLM 호출을 provider 계층(llmService)으로 추상화하고, 어드민 페이지에서 Ollama ↔ Gemini 2.5 Flash Lite provider·모델·기능별(번역/분류) on·off를 런타임에 전환하도록 구성. 데스크톱을 끄는 동안에는 코드 수정·재배포 없이 어드민에서 Gemini로 전환해 운영. 카테고리 추천은 외부 분류 API(JEV)를 먼저 쓰고 실패하면 같은 LLM 계층으로 대체",
+      },
+      {
+        problem:
+          "웹 서버인 미니 PC의 CPU가 약한데, 갤러리 카드마다 Next 이미지 최적화가 원본 PNG(중앙값 1.3MB)를 요청 시점에 WebP로 변환. 변환 캐시도 배포마다 비워져, 빠르게 스크롤하면 변환이 줄을 서 스켈레톤이 오래 남음",
+        solution:
+          "이미지를 저장할 때 sharp로 폭 640px·WebP 품질 80 썸네일(중앙값 약 40KB)을 원본 옆에 한 번 만들고, 카드는 이 파일을 unoptimized로 받아 요청 시점 변환을 없앰. 운영 서버(미니 PC)에 LAN으로 직접 재면 캐시 없는 변환은 장당 중앙값 146ms, 썸네일 응답은 약 10ms. 배포 직후처럼 변환 캐시가 빈 상태에서 갤러리 한 페이지(30장)를 동시에 요청하면 마지막 카드까지 약 1.2초 걸리던 것이 0.2초 미만으로 줄어듦(Cloudflare 경유 시 약 1.6초 → 0.3초). 썸네일은 .webp 정적 파일이라 Cloudflare 엣지에도 캐시됨. 640px는 PC 5열 카드를 1.5배율, 폰 2열 카드를 3배율까지 덮는 크기이고, 기존 이미지는 백필 스크립트와 첫 요청 시 생성으로 채움. unoptimized는 next.config 전역으로 켜지 않고 카드 썸네일에만 추가",
       },
     ],
     repoUrl: "https://github.com/nemokoala/imagen",
