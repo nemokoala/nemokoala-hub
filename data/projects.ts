@@ -192,15 +192,16 @@ export const projects: Project[] = [
     accent: "violet",
     category: "web",
     images: [
-      { src: "/projects/imagen/main.webp", alt: "메인 피드" },
+      { src: "/projects/imagen/main.webp", alt: "메인 (랜딩)" },
+      { src: "/projects/imagen/gallery.webp", alt: "갤러리 · 인기 TOP 10" },
       { src: "/projects/imagen/generate.webp", alt: "이미지 생성" },
-      { src: "/projects/imagen/gallery.webp", alt: "갤러리" },
       { src: "/projects/imagen/detail.webp", alt: "이미지 상세" },
       { src: "/projects/imagen/profile.webp", alt: "프로필" },
+      { src: "/projects/imagen/jobs.webp", alt: "생성 요청 내역" },
       { src: "/projects/imagen/comment.webp", alt: "작성 댓글" },
       { src: "/projects/imagen/notification.png", alt: "알림" },
       { src: "/projects/imagen/admin1.webp", alt: "관리자 - 이미지 관리" },
-      { src: "/projects/imagen/admin2.webp", alt: "관리자 - 크레딧 비용 설정" },
+      { src: "/projects/imagen/admin2.webp", alt: "관리자 - 크레딧 비용·클라우드 생성 한도" },
     ],
     userSummary:
       "말로 설명만 해도 그림을 만들고, 만든 그림을 다른 사람과 나누고 반응할 수 있는 서비스예요.",
@@ -640,6 +641,7 @@ export const projects: Project[] = [
     coverLayout: "tall",
     images: [
       { src: "/projects/clipboard/overlay.png", alt: "오버레이 메인 창" },
+      { src: "/projects/clipboard/multi-select.png", alt: "여러 항목 선택·삭제" },
       { src: "/projects/clipboard/settings.png", alt: "설정 창" },
       { src: "/projects/clipboard/light-dark.png", alt: "라이트·다크 테마" },
     ],
