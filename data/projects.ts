@@ -100,10 +100,6 @@ export const projects: Project[] = [
         alt: "타임라인 기반 웹 비디오 에디터",
       },
       {
-        src: "/projects/ai-video-service/home.png",
-        alt: "AI 영상 생성 서비스 홈",
-      },
-      {
         src: "/projects/ai-video-service/template-selection.png",
         alt: "영상 비율과 스타일 템플릿 선택",
       },
