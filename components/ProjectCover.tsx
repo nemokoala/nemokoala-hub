@@ -4,9 +4,6 @@ import { projectCoverImage } from "@/data/projects";
 
 type Props = {
   project: Project;
-  /** card: 목록 썸네일, hero: 상세 상단 (비율은 같고 이미지 해상도만 다름) */
-  variant?: "card" | "hero";
-  eager?: boolean;
 };
 
 /**
@@ -31,13 +28,10 @@ const frameShape = {
   tall: "aspect-[3/4] w-[39%]",
 };
 
-const sizes = {
-  card: "(max-width: 640px) 90vw, 26rem",
-  hero: "(max-width: 1024px) 90vw, 54rem",
-};
+const sizes = "(max-width: 640px) 90vw, 26rem";
 
-/** 실제 스크린샷을 색 배경 위 창 프레임에 얹은 대표 이미지 */
-export function ProjectCover({ project, variant = "card", eager }: Props) {
+/** 목록 카드 썸네일. 실제 스크린샷을 색 배경 위 창 프레임에 얹는다 */
+export function ProjectCover({ project }: Props) {
   const cover = projectCoverImage(project);
 
   return (
@@ -57,8 +51,7 @@ export function ProjectCover({ project, variant = "card", eager }: Props) {
             src={cover.src}
             alt={cover.alt}
             variant="cover"
-            sizes={sizes[variant]}
-            eager={eager}
+            sizes={sizes}
           />
         </div>
       ) : null}

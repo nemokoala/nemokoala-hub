@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PingLink } from "@/components/PingLink";
-import { ProjectCover } from "@/components/ProjectCover";
 import { ProjectScreenshot } from "@/components/ProjectScreenshot";
 import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
 import { projectDiagrams } from "@/components/diagrams";
@@ -14,7 +13,6 @@ import type { Project, ProjectDiagram } from "@/data/projects";
 import {
   projectBody,
   projectCategoryLabel,
-  projectCoverImage,
   projectLiveAction,
   projectLiveLabel,
   visibleProjects,
@@ -88,7 +86,6 @@ function DiagramFigure({ diagram }: { diagram: ProjectDiagram }) {
 
 export function ProjectDetailView({ project }: Props) {
   const { lead, bullets } = projectBody(project);
-  const cover = projectCoverImage(project);
   const otherProjects = visibleProjects.filter(
     (item) => item.id !== project.id,
   );
@@ -155,9 +152,14 @@ export function ProjectDetailView({ project }: Props) {
           </div>
         </header>
 
-        {cover ? (
-          <div className="mt-12 overflow-hidden rounded-2xl sm:mt-14">
-            <ProjectCover project={project} variant="hero" eager />
+        {/* 잘라 낸 대표 이미지 대신 스크린샷 전체를 원본 비율로 맨 위에 둔다 */}
+        {project.images.length > 0 ? (
+          <div className="mt-12 sm:mt-14">
+            <ScreenshotCarousel
+              images={project.images}
+              label={`${project.title} 스크린샷`}
+              eager
+            />
           </div>
         ) : null}
 
@@ -284,15 +286,6 @@ export function ProjectDetailView({ project }: Props) {
             </Section>
           ) : null}
 
-          {/* 상단 대표 이미지는 잘라서 보여 주므로, 갤러리에는 원본 비율로 전부 둔다 */}
-          {project.images.length > 0 ? (
-            <Section title="스크린샷">
-              <ScreenshotCarousel
-                images={project.images}
-                label={`${project.title} 스크린샷`}
-              />
-            </Section>
-          ) : null}
         </div>
       </article>
 

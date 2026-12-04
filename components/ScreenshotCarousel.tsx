@@ -10,13 +10,15 @@ type Props = {
   images: ProjectImage[];
   /** 스크린리더용 캐러셀 이름 (예: "ImageGen 스크린샷") */
   label: string;
+  /** 첫 화면에 놓일 때 첫 장을 지연 로딩하지 않는다 */
+  eager?: boolean;
 };
 
 const controlClass =
   "inline-flex size-9 items-center justify-center rounded-lg border border-line text-fg transition hover:cursor-pointer hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
 
 /** 한 장씩 좌우로 넘기는 스크린샷 갤러리. 모바일은 스와이프, 데스크톱은 버튼·방향키 */
-export function ScreenshotCarousel({ images, label }: Props) {
+export function ScreenshotCarousel({ images, label, eager }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   // 부드러운 스크롤 도중에는 index 가 아직 이전 값이라, 버튼으로 향하는 목표를 따로 기억한다
@@ -30,7 +32,12 @@ export function ScreenshotCarousel({ images, label }: Props) {
     return (
       <figure>
         <div className="overflow-hidden rounded-xl border border-line">
-          <ProjectScreenshot src={image.src} alt={image.alt} variant="detail" />
+          <ProjectScreenshot
+            src={image.src}
+            alt={image.alt}
+            variant="detail"
+            eager={eager}
+          />
         </div>
         <figcaption className="mt-3 text-sm text-muted">{image.alt}</figcaption>
       </figure>
@@ -111,6 +118,7 @@ export function ScreenshotCarousel({ images, label }: Props) {
               src={image.src}
               alt={image.alt}
               variant="detail"
+              eager={eager && i === 0}
             />
           </div>
         ))}
