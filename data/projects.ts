@@ -111,29 +111,29 @@ export const projects: Project[] = [
       },
     ],
     userSummary:
-      "AI 분석으로 영상을 생성하고, 타임라인과 캔버스에서 직접 편집해 웹과 앱에서 내보낼 수 있는 서비스입니다.",
+      "AI 분석으로 영상을 만들고, 타임라인과 캔버스에서 직접 편집해 웹과 앱에서 내보낼 수 있는 서비스예요.",
     userBullets: [
       "AI 분석 결과를 바탕으로 영상 초안 생성",
       "타임라인·캔버스에서 클립과 요소 편집",
       "웹과 모바일 앱에서 영상 Export",
     ],
     developerDescription:
-      "약 1년 6개월 동안 Next.js 14·React 18 기반 AI 영상 생성 서비스와 React Native 앱을 개발했습니다. 타임라인·캔버스 에디터, 영상 Export 파이프라인, 대용량 리소스 캐싱, WebView 브릿지와 서비스 운영 기능을 담당했습니다.",
+      "약 1년 6개월 동안 Next.js 14·React 18 기반 AI 영상 생성 서비스와 React Native 앱을 개발했습니다. 타임라인·캔버스 에디터, 영상 Export 파이프라인, 대용량 리소스 캐싱, WebView 브릿지, 서비스 운영 기능을 담당했습니다.",
     developerHighlights: [
-      "WebCodecs 기반 Export 재구성으로 1080p 30초 영상 처리 속도 2배 이상 향상 및 프레임 유실 해결",
-      "IndexedDB 기반 폰트·미디어 캐시 계층으로 기기별 캐시 파편화 문제와 반복 다운로드 개선",
-      "타임라인 Drag & Drop·트림·분할과 캔버스 객체 조작, undo/redo 등 복잡한 편집 인터랙션 구현",
-      "React Native WebView 브릿지, 소셜 로그인, FCM 알림·딥링크와 앱 배포 자동화 구축",
+      "WebCodecs 기반으로 Export를 재구성해 1080p 30초 영상 처리 속도를 2배 이상 높이고 프레임 유실 해결",
+      "IndexedDB 기반 폰트·미디어 캐시 계층을 구축해 기기별 캐시 파편화와 반복 다운로드 개선",
+      "타임라인 Drag & Drop·트림·분할, 캔버스 객체 조작, undo/redo 등 복잡한 편집 인터랙션 구현",
+      "React Native WebView 브릿지, 소셜 로그인, FCM 알림·딥링크 구현 및 앱 배포 자동화 구축",
     ],
     architectureIntro:
-      "영상의 생성부터 편집, Export와 네이티브 앱 전달까지 하나의 제작 흐름으로 연결했습니다. 브라우저 기능 지원 여부와 앱 실행 환경에 따라 구현을 분기하되 결과 업로드 흐름은 공통화했습니다.",
+      "영상 생성부터 편집, Export, 네이티브 앱 전달까지 하나의 제작 흐름으로 연결했습니다. 브라우저 기능 지원 여부와 앱 실행 환경에 따라 구현을 분기하되, 결과 업로드 과정은 공통화했습니다.",
     architectureGroups: [
       {
         title: "Editor",
         items: [
-          "타임라인에서 클립·요소의 드래그, 리사이즈, 트림과 분할을 마우스·터치 입력으로 공통 처리",
+          "타임라인에서 클립·요소의 드래그, 리사이즈, 트림, 분할을 마우스·터치 입력으로 공통 처리",
           "Moveable 기반 객체 이동·회전·크기 조절과 drag & drop 공통 훅 개발",
-          "undo/redo 히스토리, 스마트 가이드, 객체 lock·visible과 액션 칩 구현",
+          "undo/redo 히스토리, 스마트 가이드, 객체 lock·visible, 액션 칩 구현",
           "AI 분석 결과에 맞춰 텍스트 크기·줄바꿈·위치를 보정하고 분량 초과 시 씬을 자동 복제",
         ],
       },
@@ -149,7 +149,7 @@ export const projects: Project[] = [
       {
         title: "Performance",
         items: [
-          "폰트·미디어 blob을 IndexedDB에 저장하고 TTL 정리와 미지원 환경 메모리 폴백 적용",
+          "폰트·미디어 blob을 IndexedDB에 저장하고, TTL 만료 정리와 미지원 환경용 메모리 폴백 적용",
           "PNG를 WebP로 변환해 이미지 평균 용량을 5MB에서 50KB로 줄이고 LQIP 적용",
           "TanStack Query staleTime 캐싱과 프리페치로 변경 빈도가 낮은 마스터 API 중복 호출 제거",
           "사이니지 동기화를 Polling에서 FCM 푸시로 전환해 단말별 반복 요청 제거",
@@ -159,7 +159,7 @@ export const projects: Project[] = [
         title: "Web & Native",
         items: [
           "카카오·네이버·구글·애플 네이티브 로그인 결과를 WebView 브릿지로 전달하는 토큰 흐름 구현",
-          "FCM 비동기 작업 알림, 프로젝트 딥링크와 iOS Live Activity 토큰 전달 처리",
+          "FCM 비동기 작업 알림, 프로젝트 딥링크, iOS Live Activity 토큰 전달 처리",
           "앱–웹 메시지를 단일 브릿지 모듈로 통합하고 권한·강제 업데이트·오프라인 화면 구현",
           "dev·stg·prd 환경 분리와 Fastlane 자동화, Play Store·App Store 배포 및 테스터 관리",
         ],
@@ -168,21 +168,21 @@ export const projects: Project[] = [
     challenges: [
       {
         problem:
-          "브라우저와 기기별 캐시 동작 차이로 대용량 폰트·미디어가 재편집할 때마다 다시 다운로드되고 에디터 초기화가 지연됨",
+          "브라우저·기기별 캐시 동작 차이로 재편집할 때마다 대용량 폰트·미디어가 다시 다운로드돼 에디터 초기화가 지연됨",
         solution:
-          "폰트는 코드와 weight를 키로 사용하고 미디어는 blob으로 저장하는 IndexedDB 캐시 계층을 설계했습니다. TTL 만료 정리와 메모리 폴백을 함께 적용해 캐시 파편화에 대응했습니다.",
+          "폰트는 코드와 weight를 키로, 미디어는 blob으로 저장하는 IndexedDB 캐시 계층을 설계. TTL 만료 정리와 메모리 폴백을 함께 적용해 캐시 파편화에 대응",
       },
       {
         problem:
           "기존 브라우저 Export에서 처리 시간이 길고 offline 캡처 중 비디오 프레임과 레이어 표시가 어긋나 프레임이 유실됨",
         solution:
-          "WebCodecs와 MP4 muxer 기반 파이프라인으로 재구성하고 캡처 모드를 이원화했습니다. 프레임 seek와 레이어 동기화를 보정해 유실을 해결하고 1080p 30초 기준 속도를 2배 이상 높였습니다.",
+          "WebCodecs와 MP4 muxer 기반으로 파이프라인을 재구성하고 캡처 모드를 이원화. 프레임 seek와 레이어 동기화를 보정해 유실을 해결하고 1080p 30초 기준 처리 속도를 2배 이상 높임",
       },
       {
         problem:
           "로그인과 후속 API가 연결된 실제 사용자 흐름에서 어느 구간이 부하 병목인지 프론트엔드 관점에서 확인하기 어려움",
         solution:
-          "k6로 1,000 VU 통합 스트레스 테스트를 구성해 병목 구간을 데이터로 확인하고 백엔드팀과 공유해 서비스 안정성 개선에 활용했습니다.",
+          "k6로 1,000 VU 통합 스트레스 테스트를 구성해 병목 구간을 데이터로 확인하고, 백엔드팀과 공유해 서비스 안정성 개선에 활용",
       },
     ],
     stack: [
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       { src: "/projects/imagen/admin2.webp", alt: "관리자 - 크레딧 비용·클라우드 생성 한도" },
     ],
     userSummary:
-      "말로 설명만 해도 그림을 만들고, 만든 그림을 다른 사람과 나누고 반응할 수 있는 서비스예요.",
+      "말로 설명만 해도 그림을 만들고, 다른 사람과 공유하며 반응할 수 있는 서비스예요.",
     userBullets: [
       "원하는 분위기·소재를 말하면 이미지 생성",
       "만든 작품을 올리고 좋아요·댓글로 소통",
@@ -247,8 +247,8 @@ export const projects: Project[] = [
         items: [
           "Next.js App Router에서 상세 페이지와 탐색 상단 쇼케이스는 서버 컴포넌트로 렌더링(메타데이터·JSON-LD 포함)하고, 갤러리 무한 스크롤은 TanStack Query로 클라이언트에서 불러옴",
           "Prisma ORM으로 MySQL 연동, 사용자·이미지·좋아요·댓글·알림 스키마 관리",
-          "모든 생성·편집을 생성 요청(ImageJob) 행으로 접수해 크레딧 선차감·완료 저장·실패 환불을 공통 처리. 실행은 로컬 모델은 대기열 워커가, 클라우드 모델은 접수한 프로세스가 바로 맡고, 모델 호출은 로컬·클라우드 러너로 분기",
-          "Z-Image·SDXL 생성 시 LLM(기본 Ollama)으로 한글 프롬프트를 영어 프롬프트로 변환해 Z-Image는 ComfyUI 워크플로 JSON에 주입하고 SDXL은 A1111 API로 보냄. Qwen 편집은 참고 이미지 수·마스크 여부에 따라 ComfyUI 워크플로 노드를 런타임에 구성",
+          "모든 생성·편집을 생성 요청(ImageJob) 행으로 접수해 크레딧 선차감·완료 저장·실패 환불을 공통 처리. 로컬 모델은 대기열 워커가, 클라우드 모델은 접수한 프로세스가 바로 실행하며, 모델 호출은 로컬·클라우드 러너로 분기",
+          "Z-Image·SDXL 생성 시 LLM(기본 Ollama)으로 한글 프롬프트를 영어로 변환해 Z-Image는 ComfyUI 워크플로 JSON에 주입하고 SDXL은 A1111 API로 보냄. Qwen 편집은 참고 이미지 수·마스크 여부에 따라 ComfyUI 워크플로 노드를 런타임에 구성",
           "서버 상태는 TanStack Query, 전역 UI 상태는 Zustand로 관리",
         ],
         diagrams: [
@@ -256,27 +256,27 @@ export const projects: Project[] = [
             id: "imagen-job-flow",
             title: "생성 요청(ImageJob) 흐름",
             caption:
-              "로컬·클라우드 모델 모두 같은 생성 요청 행으로 접수하고 같은 complete·failRunning으로 끝납니다. 로컬 모델만 대기열(PENDING)을 거치고, 클라우드 모델은 GPU를 쓰지 않으므로 접수 즉시 RUNNING으로 실행합니다.",
+              "로컬·클라우드 모델 모두 동일한 생성 요청 행으로 접수돼 공통 complete·failRunning 경로로 마무리됩니다. 로컬 모델만 대기열(PENDING)을 거치며, 클라우드 모델은 GPU를 쓰지 않아 접수 즉시 RUNNING으로 실행됩니다.",
           },
           {
             id: "imagen-erd",
             title: "DB 관계도",
             caption:
-              "prisma/schema.prisma 기준입니다. 컬럼은 키(PK·FK·UQ)와 주요 컬럼만 표시했습니다.",
+              "prisma/schema.prisma 기준입니다. 키(PK·FK·UQ)와 주요 컬럼만 표시했습니다.",
           },
         ],
       },
       {
         title: "Why Self-Hosted",
         items: [
-          "비용 효율성: GPU가 필요한 이미지 생성 모델을 AWS g5 등 클라우드로 구동할 때의 비용을 로컬 RTX 5090 데스크톱으로 절감",
+          "비용 효율성: GPU가 필요한 이미지 생성 모델을 AWS g5 등 클라우드에서 구동할 때 드는 비용을 로컬 RTX 5090 데스크톱으로 절감",
           "데이터 주권: 생성된 이미지와 프롬프트 데이터를 로컬 MySQL에 직접 저장·관리",
         ],
       },
       {
         title: "Network & Security",
         items: [
-          "WSL2 미러링 모드로 윈도우 호스트–WSL 간 네트워크 장벽을 제거, 복잡한 포트포워딩 없이 localhost 통신 환경 최적화",
+          "WSL2 미러링 모드로 윈도우 호스트–WSL 간 네트워크 장벽을 제거해 복잡한 포트포워딩 없이 localhost로 통신",
           "Nginx 리버스 프록시로 SSL(HTTPS) 적용 및 내부 포트(3000·3306 등) 외부 노출 차단",
           "공유기에서 80·443 포트만 개방해 외부 공격 표면 최소화",
           "도메인을 Cloudflare 프록시로 연결해 DNS에는 집 IP 대신 Cloudflare 주소가 보이고, 썸네일 같은 정적 파일은 Cloudflare 엣지 캐시에서 응답",
@@ -285,15 +285,15 @@ export const projects: Project[] = [
       {
         title: "CI/CD Pipeline",
         items: [
-          "GitHub Actions Self-hosted Runner가 Job을 폴링(pull)하는 방식이라, 외부에서 로컬 서버로의 직접 SSH 접속 없이 배포 보안 강화",
-          "Push → Lint → DB 마이그레이션 → Build → 타임스탬프 디렉터리로 복사 → 심볼릭 링크 교체 → PM2 restart를 자동화. 링크를 바꾸기 전까지는 이전 빌드가 계속 서비스",
+          "GitHub Actions Self-hosted Runner가 Job을 폴링(pull)하는 방식으로, 외부에서 로컬 서버에 직접 SSH로 접속할 필요가 없어 배포 보안 강화",
+          "Push → Lint → DB 마이그레이션 → Build → 타임스탬프 디렉터리로 복사 → 심볼릭 링크 교체 → PM2 restart 과정을 자동화. 링크를 바꾸기 전까지는 이전 빌드가 계속 서비스됨",
         ],
       },
     ],
     challenges: [
       {
         problem:
-          "모델마다 응답 형식(URL·base64·inlineData·ComfyUI 폴링)과 지연이 제각각이라 후처리가 복잡",
+          "모델마다 응답 형식(URL·base64·inlineData·ComfyUI 폴링)과 응답 지연이 제각각이라 후처리가 복잡함",
         solution:
           "모델별 러너가 응답을 공통 ImageRunResult(이미지 버퍼)로 정규화해 넘기고, 접수(크레딧 선차감) → 완료(파일·이미지 행 저장) → 실패 시 환불을 생성 요청(ImageJob) 하나로 공통화. 모델 호출만 로컬·클라우드 러너로 분기",
       },
@@ -301,25 +301,25 @@ export const projects: Project[] = [
         problem:
           "로컬 GPU 서버(ComfyUI·SDXL)에 동시 요청이 몰리면 VRAM 부족·처리 속도 저하 등 병목이 생기고, AI 데스크톱이 꺼져 있으면 요청을 받을 수 없음",
         solution:
-          "생성 요청을 DB(ImageJob) 대기열로 접수하고 워커 하나가 id 순서로 한 건씩 처리. AI 서버가 꺼져 있어도 접수해 두었다가 켜지면 처리하고(최대 72시간), 대기 순번을 2초 폴링으로 갱신해 안내하며 사용자당 5건·전체 100건을 넘으면 429로 백프레셔. 배포로 프로세스가 재시작돼도 ComfyUI prompt_id로 결과를 이어 받음. GPU가 실질 병목이라 수평 확장의 이득이 없다고 판단해 단일 프로세스(PM2 fork 1개)를 전제로 의도적으로 단순화했고, 다중 인스턴스가 필요해지면 워커를 한 프로세스에서만 켜거나 분산 큐로 전환해야 한다는 한계를 인지하고 내린 결정",
+          "생성 요청을 DB(ImageJob) 대기열로 접수하고 워커 하나가 id 순서대로 한 건씩 처리. AI 서버가 꺼져 있어도 요청을 받아 두었다가 켜지면 처리하며(최대 72시간), 대기 순번은 2초 폴링으로 갱신해 안내. 사용자당 5건·전체 100건을 넘으면 429 응답으로 백프레셔를 적용하고, 배포로 프로세스가 재시작돼도 ComfyUI prompt_id로 결과를 이어받음. 실질 병목이 GPU라 수평 확장 이득이 없다고 판단해 단일 프로세스(PM2 fork 1개)를 전제로 단순화했으며, 추후 다중 인스턴스가 필요해지면 워커를 한 프로세스에서만 켜거나 분산 큐로 전환해야 한다는 한계를 인지하고 내린 결정",
       },
       {
         problem:
           "DALL·E·Imagen·Nano Banana 등 유료 API 모델은 무분별하게 호출되면 그대로 비용으로 이어짐",
         solution:
-          "클라우드 모델 전체 하루 생성 한도(기본 5회, KST 자정 초기화)를 DB 설정으로 두고 관리자 화면에서 바로 조정. 오늘 접수한 작업 중 성공·진행 중인 건을 세고, 접수 트랜잭션에서 설정 행을 SELECT … FOR UPDATE로 잠가 동시 요청도 한도를 넘지 않게 함(잠금 없이 시험하면 한도 1에 동시 5건 중 4건 접수). 처음에는 프로세스 메모리 카운터였으나 배포마다 0으로 돌아가 생성 요청 기록을 세는 방식으로 전환",
+          "클라우드 모델 전체의 하루 생성 한도(기본 5회, KST 자정 초기화)를 DB 설정으로 두고 관리자 화면에서 바로 조정. 당일 접수된 작업 중 성공·진행 중인 건을 세고, 접수 트랜잭션에서 설정 행을 SELECT … FOR UPDATE로 잠가 동시 요청이 들어와도 한도를 넘지 않게 막음(잠금 없이 시험하면 한도 1에 동시 5건 중 4건 접수). 초기에는 프로세스 메모리 카운터를 썼으나 배포할 때마다 0으로 초기화돼 생성 요청 기록을 집계하는 방식으로 전환",
       },
       {
         problem:
           "프롬프트 번역·편집 지시문 변환에 쓰는 로컬 LLM(Ollama Gemma 3 4B)은 AI 데스크톱이 켜져 있을 때만 동작하는데, 데스크톱을 24시간 켜두지 않아 꺼진 동안에는 기능이 멈춤",
         solution:
-          "LLM 호출을 provider 계층(llmService)으로 추상화하고, 어드민 페이지에서 Ollama ↔ Gemini 2.5 Flash Lite provider·모델·기능별(번역/분류) on·off를 런타임에 전환하도록 구성. 데스크톱을 끄는 동안에는 코드 수정·재배포 없이 어드민에서 Gemini로 전환해 운영. 카테고리 추천은 외부 분류 API(JEV)를 먼저 쓰고 실패하면 같은 LLM 계층으로 대체",
+          "LLM 호출을 provider 계층(llmService)으로 추상화하고, 어드민 페이지에서 Ollama ↔ Gemini 2.5 Flash Lite 간 provider·모델과 기능별(번역/분류) on·off를 런타임에 전환할 수 있게 구성. 데스크톱을 꺼 두는 동안에는 코드 수정이나 재배포 없이 어드민에서 Gemini로 전환해 운영. 카테고리 추천은 외부 분류 API(JEV)를 먼저 호출하고, 실패하면 같은 LLM 계층으로 대체",
       },
       {
         problem:
-          "웹 서버인 미니 PC의 CPU가 약한데, 갤러리 카드마다 Next 이미지 최적화가 원본 PNG(중앙값 1.3MB)를 요청 시점에 WebP로 변환. 변환 캐시도 배포마다 비워져, 빠르게 스크롤하면 변환이 줄을 서 스켈레톤이 오래 남음",
+          "웹 서버인 미니 PC의 CPU 성능이 낮은데도 갤러리 카드마다 Next 이미지 최적화가 원본 PNG(중앙값 1.3MB)를 요청 시점에 WebP로 변환. 변환 캐시도 배포할 때마다 비워져, 빠르게 스크롤하면 변환 작업이 밀리면서 스켈레톤이 오래 남음",
         solution:
-          "이미지를 저장할 때 sharp로 폭 640px·WebP 품질 80 썸네일(중앙값 약 40KB)을 원본 옆에 한 번 만들고, 카드는 이 파일을 unoptimized로 받아 요청 시점 변환을 없앰. 운영 서버(미니 PC)에 LAN으로 직접 재면 캐시 없는 변환은 장당 중앙값 146ms, 썸네일 응답은 약 10ms. 배포 직후처럼 변환 캐시가 빈 상태에서 갤러리 한 페이지(30장)를 동시에 요청하면 마지막 카드까지 약 1.2초 걸리던 것이 0.2초 미만으로 줄어듦(Cloudflare 경유 시 약 1.6초 → 0.3초). 썸네일은 .webp 정적 파일이라 Cloudflare 엣지에도 캐시됨. 640px는 PC 5열 카드를 1.5배율, 폰 2열 카드를 3배율까지 덮는 크기이고, 기존 이미지는 백필 스크립트와 첫 요청 시 생성으로 채움. unoptimized는 next.config 전역으로 켜지 않고 카드 썸네일에만 추가",
+          "이미지를 저장할 때 sharp로 폭 640px·WebP 품질 80 썸네일(중앙값 약 40KB)을 원본 옆에 미리 만들어 두고, 카드는 이 파일을 unoptimized로 불러와 요청 시점 변환을 제거. 운영 서버(미니 PC)를 LAN에서 직접 측정하면 캐시 없는 변환은 장당 중앙값 146ms, 썸네일 응답은 약 10ms. 배포 직후처럼 변환 캐시가 빈 상태에서 갤러리 한 페이지(30장)를 동시에 요청하면 마지막 카드까지 약 1.2초 걸리던 시간이 0.2초 미만으로 단축됨(Cloudflare 경유 시 약 1.6초 → 0.3초). 썸네일은 .webp 정적 파일이라 Cloudflare 엣지에도 캐시됨. 640px는 PC 5열 카드의 1.5배율, 모바일 2열 카드의 3배율까지 충족하는 크기이며, 기존 이미지는 백필 스크립트와 첫 요청 시 생성으로 채움. unoptimized는 next.config 전역으로 켜지 않고 카드 썸네일에만 적용",
       },
     ],
     repoUrl: "https://github.com/nemokoala/imagen",
@@ -358,15 +358,15 @@ export const projects: Project[] = [
     developerDescription:
       "토스 앱으로 바로 송금할 수 있는 딥링크 생성기입니다. 은행·계좌·금액을 입력하면 토스 앱에서 열 수 있는 링크와 QR 코드를 만들고, 링크 복사·QR 저장을 지원합니다.",
     developerHighlights: [
-      "주요 은행 선택 및 커스텀 은행명",
+      "주요 은행 선택 및 커스텀 은행명 입력",
       "금액 선택 입력, 딥링크·QR 자동 생성",
       "입력 정보 로컬 저장(선택)",
     ],
     architectureIntro:
-      "API·DB·서버 상태 없이 브라우저에서 완결되는 클라이언트 전용 구조입니다. 입력값을 받아 supertoss:// 딥링크를 실시간으로 조합하고 QR·링크로 전달합니다.",
+      "API·DB·서버 상태 없이 브라우저에서 완결되는 클라이언트 전용 구조입니다. 입력값을 받아 supertoss:// 딥링크를 실시간으로 조합해 QR과 링크로 제공합니다.",
     architecture: [
-      "입력값을 실시간 추적해 supertoss:// 송금 딥링크를 조합",
-      "딥링크를 qrcode.react로 QR 렌더링, canvas를 PNG로 저장",
+      "입력값을 실시간으로 반영해 supertoss:// 송금 딥링크 조합",
+      "딥링크를 qrcode.react로 QR 렌더링하고, canvas를 PNG로 저장",
       "'입력 정보 저장' 선택 시 localStorage에 동기화·복원",
       "Next.js 16 App Router 기반, Vercel 배포",
     ],
@@ -379,7 +379,7 @@ export const projects: Project[] = [
       },
       {
         problem:
-          "iOS Safari 등 일부 환경에서는 navigator.clipboard를 쓸 수 없어 링크 복사가 실패",
+          "iOS Safari 등 일부 환경에서는 navigator.clipboard를 쓸 수 없어 링크 복사가 실패함",
         solution:
           "Clipboard API → 숨김 textarea + execCommand('copy') → prompt() 순의 3단계 폴백으로 어떤 환경에서도 복사 경로를 보장",
       },
@@ -414,7 +414,7 @@ export const projects: Project[] = [
       { src: "/projects/nemodrop/download.png", alt: "다운로드" },
     ],
     userSummary:
-      "회원가입 없이 파일이나 긴 메모를 올리면, 짧은 코드와 링크로 받는 사람이 바로 받을 수 있어요.",
+      "회원가입 없이 파일이나 긴 메모를 올리면, 상대방이 짧은 코드와 링크만으로 바로 받을 수 있어요.",
     userBullets: [
       "여러 파일을 한 번에 올리기",
       "긴 텍스트만 따로 공유하기",
@@ -422,11 +422,11 @@ export const projects: Project[] = [
       "코드·링크·QR로 친구에게 전달",
     ],
     developerDescription:
-      "로그인 없이 파일이나 텍스트를 빠르게 공유하는 임시 공유 서비스로, 6자리 코드·링크·QR로 받는 사람이 내려받거나 복사할 수 있습니다.",
+      "로그인 없이 파일이나 텍스트를 빠르게 주고받는 임시 공유 서비스입니다. 6자리 코드·링크·QR만으로 상대방이 바로 내려받거나 복사할 수 있습니다.",
     developerHighlights: [
       "다중 파일 합산 최대 5GB 업로드",
-      "짧은 메모부터 큰 텍스트까지 공유",
-      "만료 시간·업로드 이력(브라우저)",
+      "짧은 메모부터 긴 텍스트까지 공유",
+      "만료 시간 설정·브라우저 업로드 이력 지원",
       "한국어·영어 UI, ZIP 다운로드",
     ],
     architectureIntro:
@@ -452,7 +452,7 @@ export const projects: Project[] = [
         title: "Lifecycle & Cleanup",
         items: [
           "6자리 숫자 공유 코드를 생성하되 만료되지 않은 세션만 대상으로 유니크 검사(최대 10회 재시도)해 활성 코드 충돌만 회피",
-          "세션마다 만료 시각(expiresAt)을 두고 다운로드 시 만료를 검사해 410으로 차단",
+          "세션마다 만료 시각(expiresAt)을 두고 다운로드 시 만료 여부를 검사해 410으로 차단",
           "instrumentation register()에서 node-cron으로 매시간 만료된 세션의 파일 디렉터리와 DB 레코드를 함께 정리",
         ],
       },
@@ -476,19 +476,19 @@ export const projects: Project[] = [
         problem:
           "여러 파일을 한 번에 받으려면 하나의 ZIP으로 묶어야 하는데, 최대 5GB나 되는 ZIP을 서버 메모리에 통째로 만들면 메모리가 부족해 서버가 멈출 수 있음",
         solution:
-          "ZIP을 메모리에 완성하지 않고 스트리밍으로 처리. archiver로 압축한 결과를 곧바로 응답 스트림으로 흘려보내고(PassThrough → Readable.toWeb), 각 파일도 통째로 읽지 않고 ReadStream으로 하나씩 이어 붙여, 5GB급도 메모리에 올리지 않고 다운로드를 제공",
+          "ZIP을 메모리에 완성하지 않고 스트리밍으로 처리. archiver로 압축한 결과를 곧바로 응답 스트림으로 흘려보내고(PassThrough → Readable.toWeb), 각 파일도 통째로 읽지 않고 ReadStream으로 하나씩 이어 붙여 5GB급 대용량도 메모리에 올리지 않고 전송",
       },
       {
         problem:
-          "로그인이 없어 공유 항목이 무한정 쌓여 디스크·DB가 비대해지고, 만료된 파일이 계속 접근 가능하면 안 됨",
+          "로그인이 없어 공유 항목이 무한정 쌓이면 디스크와 DB가 비대해지고, 만료된 파일에 계속 접근할 수 있어서도 안 됨",
         solution:
-          "세션마다 만료 시각을 두고 다운로드 시 만료를 검사해 410으로 차단하며, instrumentation의 node-cron으로 매시간 만료 세션의 파일 디렉터리와 DB 레코드를 함께 삭제해 자동 정리",
+          "세션마다 만료 시각을 두고 다운로드 시 만료 여부를 검사해 410으로 차단하며, instrumentation의 node-cron으로 매시간 만료 세션의 파일 디렉터리와 DB 레코드를 함께 삭제해 자동 정리",
       },
       {
         problem:
           "기억하기 쉬운 6자리 코드는 충돌 가능성이 있고, 과거에 만료된 코드가 새 업로드를 막아서는 안 됨",
         solution:
-          "코드 유니크 검사를 '만료되지 않은 세션'으로 한정(최대 10회 재시도)해 활성 코드 충돌만 회피하고, 만료된 코드는 자연스럽게 재사용 가능하도록 처리",
+          "코드 유니크 검사를 '만료되지 않은 세션'으로 한정(최대 10회 재시도)해 활성 코드 충돌만 회피하고, 만료된 코드는 자연스럽게 재사용할 수 있도록 처리",
       },
     ],
     repoUrl: "https://github.com/nemokoala/quickdrop",
@@ -542,7 +542,7 @@ export const projects: Project[] = [
       "한국어·영어 지원, Vercel Cron으로 오래된 방 자동 정리",
     ],
     architectureIntro:
-      "별도 로그인 없이 같은 공간의 사람들이 4자리 코드로 모여 하나의 플레이리스트를 함께 만드는 실시간 서비스입니다. 호스트 화면이 실제 음악을 재생하는 단일 재생 주체(single source of truth)가 되고, 게스트는 곡을 추가하며 재생 상태를 실시간으로 함께 봅니다.",
+      "별도 로그인 없이 같은 공간의 사람들이 4자리 코드로 모여 하나의 플레이리스트를 함께 만드는 실시간 서비스입니다. 호스트 화면이 음악을 재생하는 단일 주체(single source of truth) 역할을 맡고, 게스트는 곡을 추가하며 재생 상태를 실시간으로 함께 봅니다.",
     architectureGroups: [
       {
         title: "Application",
@@ -559,13 +559,13 @@ export const projects: Project[] = [
           "방·대기열·재생 위치(play_index)를 Supabase(Postgres)에 저장하고 postgres_changes로 구독",
           "호스트가 곡을 넘기면 rooms.play_index를 갱신 → 게스트는 Realtime UPDATE를 받아 동일한 '현재 곡'을 표시",
           "playlist 테이블 변경(곡 추가)도 별도 채널로 구독해 모든 참여자 화면에 즉시 반영",
-          "연결이 끊겨도 수동 재연결 버튼으로 쿼리 재요청 + 채널 재구독(subscriptionKey)해 복구",
+          "연결이 끊겨도 수동 재연결 버튼으로 쿼리를 재요청하고 채널을 재구독(subscriptionKey)해 복구",
         ],
       },
       {
         title: "Auth & Data",
         items: [
-          "로그인 없이 4자리 방 코드로 입장. RLS에서 anon 역할의 read/insert/update만 허용해 마찰 없는 참여 보장",
+          "로그인 없이 4자리 방 코드로 입장. RLS에서 anon 역할의 read/insert/update만 허용해 별도 절차 없이 참여할 수 있도록 구성",
           "rooms·playlist 테이블을 Supabase Realtime publication에 등록",
           "ON DELETE CASCADE로 방 삭제 시 연결된 대기열도 자동 정리",
         ],
@@ -584,7 +584,7 @@ export const projects: Project[] = [
 
       {
         problem:
-          "모바일 절전·네트워크 변경 등으로 Realtime WebSocket 구독이 조용히 끊기면 대기열·재생 상태가 더 이상 갱신되지 않음",
+          "모바일 절전·네트워크 변경 등으로 Realtime WebSocket 구독이 별도 알림 없이 끊기면 대기열·재생 상태가 더 이상 갱신되지 않음",
         solution:
           "수동 재연결 버튼에서 쿼리를 invalidate해 최신 데이터를 다시 받고, subscriptionKey를 증가시켜 채널을 cleanup 후 재구독하도록 구성",
       },
@@ -648,7 +648,7 @@ export const projects: Project[] = [
       "Open VSX 배포: nemokoala.terminal-shortcut-buttons v0.0.10",
     ],
     architectureIntro:
-      "웹뷰(iframe 샌드박스)는 vscode 모듈을 import할 수 없어, 함수 호출이 아니라 직렬화된 메시지만 경계를 넘습니다. 아래 다이어그램이 Command Deck의 메시지 흐름을 보여줍니다.",
+      "웹뷰(iframe 샌드박스)는 vscode 모듈을 import할 수 없어, 함수 호출 대신 직렬화된 메시지로만 통신합니다. 아래 다이어그램이 Command Deck의 메시지 흐름을 보여 줍니다.",
     architectureImage: {
       src: "/projects/terminal-shortcut-buttons/architecture.png",
       alt: "Command Deck 메시지 흐름",
@@ -688,12 +688,12 @@ export const projects: Project[] = [
       "복사한 텍스트·링크·이미지를 자동으로 기록해 두고, 단축키 한 번으로 언제든 다시 꺼내 붙여넣을 수 있는 데스크탑 앱이에요.",
     userBullets: [
       "복사한 내용이 자동으로 쌓여 지난 항목도 다시 사용",
-      "Ctrl/Cmd + Shift + V 로 어디서든 목록 열기",
+      "Ctrl/Cmd + Shift + V로 어디서든 목록 열기",
       "자주 쓰는 항목은 고정, 숫자키로 즉시 복사",
       "라이트·다크 테마, macOS·Windows 모두 지원",
     ],
     developerDescription:
-      "Electron + React + better-sqlite3 로 만든 클립보드 히스토리 데스크탑 앱입니다. 메인 프로세스가 클립보드 변경을 감지해 로컬 SQLite에 영구 저장하고, 전역 단축키로 토글하는 frameless 오버레이 창에서 지난 항목을 검색·고정·재복사합니다. macOS·Windows를 지원합니다.",
+      "Electron + React + better-sqlite3로 만든 클립보드 히스토리 데스크탑 앱입니다. 메인 프로세스가 클립보드 변경을 감지해 로컬 SQLite에 영구 저장하고, 전역 단축키로 토글하는 frameless 오버레이 창에서 지난 항목을 검색·고정·재복사합니다. macOS·Windows를 지원합니다.",
     developerHighlights: [
       "better-sqlite3 로컬 DB에 영구 저장(재시작해도 유지), 보관 기간·개수 자동 정리",
       "전역 단축키 오버레이 창, 포커스 아웃 시 자동 숨김, 숫자키 빠른 복사",
@@ -709,7 +709,7 @@ export const projects: Project[] = [
       {
         title: "Main Process",
         items: [
-          "clipboard.ts가 500ms 주기(유휴가 이어지면 1초)의 폴링 루프로 변경분만 저장하고, 이미지 채널을 먼저 확인해 text·link·image로 분류",
+          "clipboard.ts가 500ms 주기(유휴 상태가 이어지면 1초)로 폴링해 변경분만 저장하고, 이미지 채널을 먼저 확인해 text·link·image로 분류",
           "폴링 tick마다 clipboard-counter.ts가 koffi(FFI)로 OS의 클립보드 변경 카운터를 먼저 확인해, 값이 그대로면 클립보드를 읽지 않고 종료. 카운터를 쓸 수 없는 환경에서는 매 tick 클립보드 내용을 직접 비교",
           "better-sqlite3로 userData/clipboard.db에 영구 저장, created_at 인덱스와 pinned·thumbnail 컬럼 마이그레이션 관리",
           "globalShortcut으로 오버레이 창을 토글하고 electron-store에 단축키·테마·보관 정책을 저장, 트레이 메뉴와 로그인 시 자동 실행 제공",
@@ -727,27 +727,27 @@ export const projects: Project[] = [
     challenges: [
       {
         problem:
-          "이미지를 한 번 복사해 두면 아무 조작을 하지 않아도 CPU를 상시 약 45% 점유함. 클립보드가 바뀌었는지 판단하려고 매 tick 이미지를 PNG로 재인코딩해 비교했는데, 1440x1080 기준 인코딩만 약 200ms라 tick 하나가 210~240ms씩 걸려 500ms 주기의 절반 가까이를 변화가 없는 동안에도 태우고 있었음",
+          "이미지를 한 번 복사해 두면 아무 조작을 하지 않아도 CPU를 상시 약 45% 점유함. 클립보드 변경 여부를 판단하려고 매 tick 이미지를 PNG로 재인코딩해 비교했는데, 1440x1080 기준 인코딩만 약 200ms라 tick 하나에 210~240ms가 걸려, 변화가 없는 동안에도 500ms 주기의 절반 가까이를 소모하고 있었음",
         solution:
-          "세 단계로 줄임. 먼저 비교 기준을 PNG 대신 원시 비트맵의 sha1 해시(비교 약 4ms)로 바꾸고 PNG 인코딩은 진짜 새 이미지일 때만 하도록 해 tick 25~30ms, 점유 약 45% → 5%. 이어서 변화 없이 약 3초가 지나면 폴링 간격을 500ms → 1초로 늘리는 적응형 폴링으로 약 5% → 2.5%. 최종적으로 koffi(FFI)로 OS의 클립보드 변경 카운터(Windows GetClipboardSequenceNumber, macOS NSPasteboard.changeCount)를 직접 읽어, 카운터가 그대로면 클립보드를 아예 읽지 않고 정수 비교 한 번(호출당 0.55µs)으로 tick을 끝내 유휴 CPU를 사실상 0으로 만듦. FFI 로드에 실패해도 해시 비교로 폴백해 동작은 동일",
+          "세 단계로 점유율을 낮춤. 먼저 비교 기준을 PNG 대신 원시 비트맵의 sha1 해시(비교 약 4ms)로 바꾸고, PNG 인코딩은 실제로 새 이미지가 들어왔을 때만 수행해 tick을 25~30ms, 점유율을 약 45% → 5%로 줄임. 이어서 변화 없이 약 3초가 지나면 폴링 간격을 500ms → 1초로 늘리는 적응형 폴링을 적용해 약 5% → 2.5%로 낮춤. 최종적으로 koffi(FFI)로 OS의 클립보드 변경 카운터(Windows GetClipboardSequenceNumber, macOS NSPasteboard.changeCount)를 직접 읽어, 값이 그대로면 클립보드를 읽지 않고 정수 비교 한 번(호출당 0.55µs)으로 tick을 끝내 유휴 CPU 점유를 사실상 0으로 만듦. FFI 로드에 실패해도 해시 비교로 폴백해 동일하게 동작",
       },
       {
         problem:
-          "이미지가 쌓인 뒤로 전체·이미지 탭 전환에 1~2초가 걸림. 목록 조회가 base64 원본을 그대로 렌더러로 보내(이미지 133개 기준 72.9MB, 1건 최대 18.9MB), 80px 미리보기를 그리려고 원본 전체를 디코딩하고 있었음",
+          "이미지가 쌓인 뒤로 전체·이미지 탭 전환에 1~2초가 걸림. 목록을 조회할 때 base64 원본을 그대로 렌더러로 보내(이미지 133개 기준 72.9MB, 1건 최대 18.9MB), 80px 미리보기를 그리려고 원본 전체를 디코딩하고 있었음",
         solution:
-          "캡처 시점에 가로·세로 상한(840x160)을 둔 축소본을 만들어 thumbnail 컬럼에 저장하고, 목록은 COALESCE(thumbnail, content)로 썸네일만 전송해 IPC 페이로드를 72.9MB → 5.6MB(1건 최대 18.9MB → 106KB)로 줄임. 렌더러에 원본이 없어지므로 재복사는 id로 요청해 메인이 DB에서 읽도록 조정하고, 이전에 저장된 이미지는 앱 시작 후 5개씩 배치로 백필해 시작이 멈추지 않게 함",
+          "캡처 시점에 가로·세로 상한(840x160)을 둔 축소본을 만들어 thumbnail 컬럼에 저장하고, 목록은 COALESCE(thumbnail, content)로 썸네일만 전송해 IPC 페이로드를 72.9MB → 5.6MB(1건 최대 18.9MB → 106KB)로 줄임. 렌더러에 원본이 없어지므로 재복사 시 id만 전달해 메인이 DB에서 읽도록 바꿨으며, 기존에 저장된 이미지는 앱 실행 후 5개씩 배치로 백필해 구동이 멈추지 않게 처리",
       },
       {
         problem:
           "기록이 1,317개쯤 쌓이자 오버레이 창(렌더러) 메모리가 목록을 여는 것만으로 105~125MB, 끝까지 스크롤하면 238~256MB까지 늘어남. 날짜 그룹과 카드를 전부 DOM에 올리고 있었음",
         solution:
-          "@tanstack/react-virtual로 화면 근처 행만 그리도록 바꿔 렌더러 메모리를 목록 로드 시 57~59MB, 끝까지 스크롤 후 74~116MB로 줄임(같은 DB로 기존 빌드와 번갈아 측정). 날짜 헤더와 카드를 한 줄짜리 행 배열로 펼치고 그룹 간격은 행의 아래 여백으로 재현해 화면은 그대로 유지. 라이브러리가 높이를 반올림해 행마다 0.5px씩 벌어지던 문제는 소수 높이를 그대로 쓰는 측정 함수로, 이미지 디코딩 전 높이 0으로 재져 위로 스크롤할 때 80px씩 튀던 문제는 PNG 헤더에서 크기를 읽어 미리 자리를 잡는 방식으로 해결",
+          "@tanstack/react-virtual로 화면 근처 행만 렌더링하도록 바꿔 렌더러 메모리를 목록 로드 시 57~59MB, 끝까지 스크롤 후 74~116MB로 줄임(같은 DB로 기존 빌드와 번갈아 측정). 날짜 헤더와 카드를 단일 행 배열로 펼치고 그룹 간격은 행 하단 여백으로 재현해 기존 화면을 유지. 라이브러리가 높이를 반올림해 행마다 0.5px씩 벌어지던 문제는 소수점 높이를 그대로 쓰는 측정 함수로, 이미지 디코딩 전 높이가 0으로 측정돼 위로 스크롤할 때 80px씩 튀던 문제는 PNG 헤더에서 크기를 읽어 미리 자리를 확보하는 방식으로 해결",
       },
       {
         problem:
           "설정에서 전역 단축키를 새로 녹화할 때, 사용자가 누른 조합이 globalShortcut에 걸려 오버레이 창만 뜨고 정작 입력이 렌더러까지 도달하지 못함",
         solution:
-          "녹화 중에는 settings:setRecording으로 전역 단축키를 잠시 해제해, 입력한 키 조합이 오버레이를 띄우지 않고 렌더러 입력으로 그대로 도달하도록 처리",
+          "녹화 중에는 settings:setRecording으로 전역 단축키를 잠시 해제해, 누른 키 조합이 오버레이를 띄우지 않고 렌더러로 그대로 전달되도록 처리",
       },
     ],
     roadmap: [
@@ -776,7 +776,7 @@ export const projects: Project[] = [
     // 면접 기간 한정으로 회사명(Joint)을 노출한다. 면접이 끝나면
     // "Electron 이식 검증" 으로 되돌릴 것.
     title: "Joint — Electron 이식 검증",
-    tagline: "Next.js + PWA 를 데스크탑으로",
+    tagline: "Next.js + PWA를 데스크탑으로",
     accent: "emerald",
     category: "desktop",
     hidden: true,
@@ -797,34 +797,34 @@ export const projects: Project[] = [
     developerDescription:
       "운영 중인 Next.js 웹 서비스를 Electron 데스크탑 앱으로 이식할 수 있는지, 상주형 알림 흐름(WebSocket 상시 연결 → 네이티브 알림 → 클릭 라우팅)을 중심으로 검증한 프로토타입입니다. 프레임워크·웹 로딩·알림 경로를 왜 그렇게 선택했는지는 결정 기록 문서에 정리했습니다.",
     developerHighlights: [
-      "backgroundThrottling: false 로 창을 최소화해도 WebSocket 연결과 타이머가 죽지 않게 유지",
-      "close 를 종료가 아닌 트레이 숨김으로 처리하고, app.isQuitting 플래그로 완전 종료와 구분",
-      "contextBridge 로만 렌더러 ↔ 메인을 잇고, 렌더러에서 require 직접 사용은 차단",
-      "포커스·현재 방·idle 상태를 서버에 보고해 이미 보고 있는 방의 알림은 생략",
+      "backgroundThrottling: false로 창을 최소화해도 WebSocket 연결과 타이머가 중단되지 않게 유지",
+      "close를 종료가 아닌 트레이 숨김으로 처리하고, app.isQuitting 플래그로 완전 종료와 구분",
+      "contextBridge로만 렌더러 ↔ 메인을 연결하고, 렌더러에서 require 직접 사용을 차단",
+      "포커스·현재 방·idle 상태를 서버에 전달해 이미 보고 있는 방의 알림은 생략",
     ],
     architectureIntro:
-      "서버 · 렌더러 · Electron 쉘 세 조각으로 나누고, 알림을 띄우는 판단은 렌더러가, 실제로 띄우는 일은 메인 프로세스가 맡습니다. 같은 웹 코드가 브라우저에서도 돌아야 하므로 알림 경로를 isElectron 으로 분기했습니다.",
+      "서버 · 렌더러 · Electron 쉘 세 부분으로 나누고, 알림 표시 여부는 렌더러가 판단하고 실제 알림 호출은 메인 프로세스가 맡습니다. 같은 웹 코드가 브라우저에서도 동작해야 하므로 알림 경로를 isElectron으로 분기했습니다.",
     architectureGroups: [
       {
         title: "Server (Node + ws)",
         items: [
-          "userId 당 WebSocket 1연결로 모든 방 이벤트를 한 소켓에 실어 보냄",
+          "userId당 WebSocket 1개 연결로 모든 방 이벤트를 한 소켓에 실어 보냄",
           "방·메시지 브로드캐스트와 presence(online/away/idle) 추적, 시연용 봇이 임의 방에 메시지 주입",
         ],
       },
       {
         title: "Renderer (Next.js)",
         items: [
-          "WebSocket 수신과 채팅 UI 렌더링, focus·active-room·idle 을 서버에 보고",
-          "isElectron 분기로 알림 경로를 나눔 — Electron 이면 preload 브리지, 브라우저면 Notification API(실서비스에서는 FCM 자리)",
+          "WebSocket 수신과 채팅 UI 렌더링을 처리하고, focus·active-room·idle 상태를 서버에 전달",
+          "isElectron 분기로 알림 경로를 나눔 — Electron이면 preload 브리지, 브라우저면 Notification API(실서비스에서는 FCM 자리)",
         ],
       },
       {
         title: "Electron Shell",
         items: [
-          "BrowserWindow 에 backgroundThrottling: false 를 줘 백그라운드에서도 연결 유지",
-          "트레이 상주 + 네이티브 Notification, 알림 클릭 시 창 복원과 방 이동까지 IPC 로 연결",
-          "Windows 는 setAppUserModelId 가 없으면 알림 표시가 깨져 필수로 설정",
+          "BrowserWindow에 backgroundThrottling: false를 설정해 백그라운드에서도 연결 유지",
+          "트레이 상주 + 네이티브 Notification, 알림 클릭 시 창 복원과 방 이동까지 IPC로 연결",
+          "Windows는 setAppUserModelId가 없으면 알림 표시가 깨져 필수로 설정",
         ],
       },
     ],
