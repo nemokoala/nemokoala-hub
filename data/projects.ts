@@ -51,6 +51,8 @@ export type Project = {
   professional?: boolean;
   /** true면 목록·네비·사이트맵에서 숨김. 데이터와 상세 페이지(직접 링크)는 유지 */
   hidden?: boolean;
+  /** true면 홈 목록에서 큰 카드 대신 아래 한 줄 목록에 둔다. 상세 페이지·사이트맵은 그대로 */
+  compact?: boolean;
   /** 스크린샷 목록. 카드는 첫 번째, 상세는 전체 표시 */
   images: ProjectImage[];
   /** 대표 스크린샷 방향. 세로로 긴 앱 화면이면 tall (기본 wide) */
@@ -508,6 +510,7 @@ export const projects: Project[] = [
     tagline: "같이 듣는 음악",
     accent: "rose",
     category: "web",
+    compact: true,
     images: [
       {
         src: "/projects/jukeroom/host-playing.webp",

@@ -1,6 +1,9 @@
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectCard, ProjectRow } from "@/components/ProjectCard";
 import { ArrowRightIcon, buttonClass } from "@/components/ui";
 import { visibleProjects } from "@/data/projects";
+
+const featuredProjects = visibleProjects.filter((project) => !project.compact);
+const compactProjects = visibleProjects.filter((project) => project.compact);
 
 export function HomeView() {
   return (
@@ -56,10 +59,21 @@ export function HomeView() {
           </p>
         </div>
         <div className="mt-6">
-          {visibleProjects.map((project) => (
+          {featuredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
+
+        {compactProjects.length > 0 ? (
+          <div className="mt-6 border-t border-line pt-10">
+            <h3 className="text-sm font-semibold text-fg">그 밖의 프로젝트</h3>
+            <ul className="mt-2 divide-y divide-line">
+              {compactProjects.map((project) => (
+                <ProjectRow key={project.id} project={project} />
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </section>
     </main>
   );
