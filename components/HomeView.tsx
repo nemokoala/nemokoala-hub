@@ -18,12 +18,12 @@ export function HomeView() {
             박재연
           </h1>
           <p className="mt-8 text-xl font-medium leading-relaxed text-fg sm:text-2xl sm:leading-relaxed">
-            복잡한 영상 편집 경험을 웹과 앱에서 구현합니다.
+            불편한 지점을 스스로 찾아 측정하며 개선합니다.
           </p>
           <p className="mt-4 text-base leading-7 text-muted sm:text-[17px] sm:leading-8">
-            약 1년 6개월 동안 AI 영상 생성 서비스와 웹 비디오 에디터를
-            개발했습니다. 아래에는 직접 설계하고 운영해 온 개인 프로젝트를
-            정리했습니다.
+            직접 만들고 운영해 온 웹 서비스와 데스크톱 앱을 모은
+            포트폴리오입니다. 각 프로젝트의 아키텍처와 개발·운영 과정에서
+            마주한 문제, 해결 과정을 정리했습니다.
           </p>
           <div className="mt-10 flex flex-wrap gap-2.5">
             <a href="#projects" className={buttonClass.primary}>
@@ -53,10 +53,6 @@ export function HomeView() {
           <h2 className="text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             Projects
           </h2>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
-            직접 설계하고 운영한 프로젝트의 구현 과정과 기술적 판단을
-            정리했습니다.
-          </p>
         </div>
         <div className="mt-6">
           {featuredProjects.map((project) => (
