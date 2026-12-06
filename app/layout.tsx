@@ -61,6 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
+      data-scroll-behavior="smooth"
       className={`${pretendard.variable} ${geistMono.variable} min-h-dvh antialiased`}
       suppressHydrationWarning
     >
