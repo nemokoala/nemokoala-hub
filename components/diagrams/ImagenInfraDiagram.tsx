@@ -22,7 +22,7 @@ export function ImagenInfraDiagram() {
     <DiagramSvg
       width={760}
       height={628}
-      label="ImageGen 인프라 구성. 사용자 브라우저는 Cloudflare DNS에서 집 공인 IP를 받아 공유기의 443 포트로 바로 들어와 미니 PC의 Nginx와 PM2가 띄운 Next.js 프로세스에 닿습니다. 같은 프로세스의 Job 워커가 AI 워크스테이션의 ComfyUI, A1111, Ollama를 호출하고, 클라우드 모델은 OpenAI·Google API를 호출합니다. 배포는 미니 PC의 Self-hosted Runner가 GitHub Actions에서 Job을 가져와 빌드한 뒤 pm2 restart 합니다."
+      label="ImageGen 인프라 구성. 사용자 브라우저는 Cloudflare DNS에서 집 공인 IP를 받아 공유기의 443 포트로 바로 들어와 미니 PC의 Nginx와 PM2가 띄운 Next.js 프로세스에 닿습니다. 같은 프로세스의 Job 워커가 AI 워크스테이션의 ComfyUI, A1111, Ollama를 호출하고, 클라우드 모델은 Google Gemini API를 호출합니다. 배포는 미니 PC의 Self-hosted Runner가 GitHub Actions에서 Job을 가져와 빌드한 뒤 pm2 restart 합니다."
     >
       <ArrowMarkers prefix={P} />
 
@@ -47,8 +47,8 @@ export function ImagenInfraDiagram() {
         x={520}
         y={56}
         w={224}
-        title="OpenAI · Google API"
-        sub="DALL·E 3 · Imagen · Nano Banana"
+        title="Google Gemini API"
+        sub="Imagen · Nano Banana"
       />
 
       {/* ── 홈 네트워크 (안쪽 좌표는 HOME_DY 만큼 내려 그린다) ── */}

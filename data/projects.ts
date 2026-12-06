@@ -226,7 +226,7 @@ export const projects: Project[] = [
     developerDescription:
       "Next.js와 여러 이미지 모델을 사용한 AI 이미지 생성 웹 애플리케이션입니다. API·로컬 모델로 이미지를 만들고 공유하며, 좋아요·댓글·프로필까지 지원합니다.",
     developerHighlights: [
-      "DALL·E 3, Google Imagen, Nano Banana 등 API 모델",
+      "Google Imagen, Nano Banana 등 API 모델",
       "Stable Diffusion XL, Z-Image Turbo, Qwen Image 2.1 등 로컬 모델",
       "생성 이미지 공유, 좋아요·댓글",
       "프로필 조회·수정",
@@ -305,7 +305,7 @@ export const projects: Project[] = [
       },
       {
         problem:
-          "DALL·E·Imagen·Nano Banana 등 유료 API 모델은 무분별하게 호출되면 그대로 비용으로 이어짐",
+          "Imagen·Nano Banana 등 유료 API 모델은 무분별하게 호출되면 그대로 비용으로 이어짐",
         solution:
           "클라우드 모델 전체의 하루 생성 한도(기본 5회, KST 자정 초기화)를 DB 설정으로 두고 관리자 화면에서 바로 조정. 당일 접수된 작업 중 성공·진행 중인 건을 세고, 접수 트랜잭션에서 설정 행을 SELECT … FOR UPDATE로 잠가 동시 요청이 들어와도 한도를 넘지 않게 막음(잠금 없이 시험하면 한도 1에 동시 5건 중 4건 접수). 초기에는 프로세스 메모리 카운터를 썼으나 배포할 때마다 0으로 초기화돼 생성 요청 기록을 집계하는 방식으로 전환",
       },

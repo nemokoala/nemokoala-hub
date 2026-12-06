@@ -134,7 +134,7 @@ export function ImagenJobFlowDiagram() {
         w={280}
         h={52}
         title="공급자 API 호출"
-        sub="OpenAI · Google · 3분 제한"
+        sub="Google Gemini · 3분 제한"
       />
 
       <Edge prefix={P} d="M200 244 V276" />
