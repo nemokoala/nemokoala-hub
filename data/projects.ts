@@ -16,7 +16,11 @@ export type ProjectChallenge = {
 };
 
 /** 코드로 그린 다이어그램 id. components/diagrams/index.tsx 에 같은 id 로 등록한다 */
-export type ProjectDiagramId = "imagen-infra" | "imagen-job-flow" | "imagen-erd";
+export type ProjectDiagramId =
+  | "imagen-infra"
+  | "imagen-job-flow"
+  | "imagen-erd"
+  | "nemodrop-infra";
 
 export type ProjectDiagram = {
   id: ProjectDiagramId;
@@ -437,6 +441,14 @@ export const projects: Project[] = [
     ],
     architectureIntro:
       "로그인 없이 대용량 파일과 텍스트를 빠르게 공유하는 데 초점을 맞춰, 데이터를 메모리에 적재하지 않는 스트리밍 파이프라인과 만료 기반 자동 정리를 중심으로 설계했습니다.",
+    architectureDiagrams: [
+      {
+        id: "nemodrop-infra",
+        title: "배포 구성",
+        caption:
+          "도메인은 Cloudflare DNS가 집 공인 IP로 바로 연결하고(프록시 미사용), 업로드 요청은 공유기 443 포트 → Nginx → Next.js API 라우트로 들어옵니다. 파일은 메모리에 모으지 않고 uploads/에 바로 스트리밍으로 쓰며, 세션·파일 정보는 SQLite에 둡니다. 같은 프로세스의 node-cron이 매시간 만료된 세션을 지우고, 배포는 Runner가 GitHub에서 Job을 가져가는 방식이라 인바운드 SSH가 없습니다.",
+      },
+    ],
     architectureGroups: [
       {
         title: "Application",
@@ -467,6 +479,7 @@ export const projects: Project[] = [
         items: [
           "Windows 미니 PC의 WSL에서 Next.js 프로덕션 서버(3001)를 실행하고 Nginx 리버스 프록시로 외부 요청을 받아 SSL 처리",
           "업로드 한도(5GB)에 맞춰 Nginx client_max_body_size와 Next.js proxyClientMaxBodySize를 6GB로 상향",
+          "도메인 DNS는 Cloudflare에서 관리하되 프록시는 끄고 집 공인 IP로 직결(무료 플랜 프록시의 업로드 100MB 제한 때문, 문제 해결 참고)",
           "프로덕션 업로드·다운로드 이벤트는 Discord Webhook으로 로깅, 용량 한도·저장 경로 등은 환경 변수로 분리",
         ],
       },
@@ -492,9 +505,9 @@ export const projects: Project[] = [
       },
       {
         problem:
-          "기억하기 쉬운 6자리 코드는 충돌 가능성이 있고, 과거에 만료된 코드가 새 업로드를 막아서는 안 됨",
+          "앱과 Nginx는 5GB 넘게 받도록 설정했는데도, 실제 도메인으로 접속하면 100MB가 넘는 파일은 업로드가 실패함",
         solution:
-          "코드 유니크 검사를 '만료되지 않은 세션'으로 한정(최대 10회 재시도)해 활성 코드 충돌만 회피하고, 만료된 코드는 자연스럽게 재사용할 수 있도록 처리",
+          "앱 서버 로그를 찍어 보고 Nginx 설정과 로그까지 뒤졌지만 서버 쪽에서는 원인이 나오지 않아 한참 헤맴. 원인은 그 앞단이었음. 도메인을 Cloudflare 무료 플랜 프록시로 연결해 두었는데, 이 프록시는 요청 본문을 최대 100MB까지만 받아 더 큰 업로드는 Cloudflare에서 막히고 집 서버까지 오지 않았던 것. 앱과 Nginx 한도를 아무리 올려도 앞에서 잘리는 구조라 프록시를 끄고(DNS only) 집 서버로 직결해 해결. 업로드 한도를 올릴 때는 앱·리버스 프록시뿐 아니라 그 앞의 CDN·프록시 제한까지 확인해야 한다는 걸 배움",
       },
     ],
     repoUrl: "https://github.com/nemokoala/quickdrop",
